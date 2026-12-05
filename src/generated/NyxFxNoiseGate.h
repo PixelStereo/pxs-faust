@@ -154,9 +154,13 @@ class NyxFxNoiseGate : public dsp {
 
 	virtual void buildUserInterface(UI* ui_interface) {
 		ui_interface->openVerticalBox("NoiseGate");
+		ui_interface->declare(&fHslider0, "unit", "ms");
 		ui_interface->addHorizontalSlider("attack_ms", &fHslider0, FAUSTFLOAT(2.0f), FAUSTFLOAT(0.1f), FAUSTFLOAT(5e+02f), FAUSTFLOAT(0.1f));
+		ui_interface->declare(&fHslider3, "unit", "ms");
 		ui_interface->addHorizontalSlider("hold_ms", &fHslider3, FAUSTFLOAT(5e+01f), FAUSTFLOAT(0.0f), FAUSTFLOAT(1e+03f), FAUSTFLOAT(1.0f));
+		ui_interface->declare(&fHslider1, "unit", "ms");
 		ui_interface->addHorizontalSlider("release_ms", &fHslider1, FAUSTFLOAT(1e+02f), FAUSTFLOAT(1.0f), FAUSTFLOAT(3e+03f), FAUSTFLOAT(1.0f));
+		ui_interface->declare(&fHslider2, "unit", "dB");
 		ui_interface->addHorizontalSlider("threshold_dB", &fHslider2, FAUSTFLOAT(-45.0f), FAUSTFLOAT(-96.0f), FAUSTFLOAT(0.0f), FAUSTFLOAT(0.1f));
 		ui_interface->closeBox();
 	}

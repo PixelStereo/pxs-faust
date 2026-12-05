@@ -210,7 +210,9 @@ class NyxFxChorus : public dsp {
 
 	virtual void buildUserInterface(UI* ui_interface) {
 		ui_interface->openVerticalBox("Chorus");
+		ui_interface->declare(&fHslider0, "unit", "ms");
 		ui_interface->addHorizontalSlider("depth_ms", &fHslider0, FAUSTFLOAT(4.0f), FAUSTFLOAT(0.1f), FAUSTFLOAT(1e+01f), FAUSTFLOAT(0.1f));
+		ui_interface->declare(&fHslider1, "unit", "Hz");
 		ui_interface->addHorizontalSlider("rate_Hz", &fHslider1, FAUSTFLOAT(0.8f), FAUSTFLOAT(0.05f), FAUSTFLOAT(1e+01f), FAUSTFLOAT(0.01f));
 		ui_interface->closeBox();
 	}

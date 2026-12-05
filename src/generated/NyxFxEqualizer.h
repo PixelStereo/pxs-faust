@@ -314,8 +314,11 @@ class NyxFxEqualizer : public dsp {
 
 	virtual void buildUserInterface(UI* ui_interface) {
 		ui_interface->openVerticalBox("Equalizer");
+		ui_interface->declare(&fHslider0, "unit", "dB");
 		ui_interface->addHorizontalSlider("bass_dB", &fHslider0, FAUSTFLOAT(0.0f), FAUSTFLOAT(-18.0f), FAUSTFLOAT(18.0f), FAUSTFLOAT(0.1f));
+		ui_interface->declare(&fHslider1, "unit", "dB");
 		ui_interface->addHorizontalSlider("mid_dB", &fHslider1, FAUSTFLOAT(0.0f), FAUSTFLOAT(-18.0f), FAUSTFLOAT(18.0f), FAUSTFLOAT(0.1f));
+		ui_interface->declare(&fHslider2, "unit", "dB");
 		ui_interface->addHorizontalSlider("treble_dB", &fHslider2, FAUSTFLOAT(0.0f), FAUSTFLOAT(-18.0f), FAUSTFLOAT(18.0f), FAUSTFLOAT(0.1f));
 		ui_interface->closeBox();
 	}

@@ -21,6 +21,7 @@
 #include <cmath>
 #include <complex>
 #include <numbers>
+#include <unordered_map>
 
 namespace pxs::faust
 {
@@ -78,6 +79,22 @@ struct Effect::Backend final : UI
   std::size_t next{};
   bool discover;
   float blend{};
+  struct Presentation
+  {
+    std::string_view unit;
+    ControlScale scale{ControlScale::Linear};
+  };
+  std::unordered_map<float*, Presentation> presentation;
+
+  void declare(float* zone, const char* key, const char* value) override
+  {
+    if(!discover || !zone)
+      return;
+    if(std::string_view(key) == "unit")
+      presentation[zone].unit = value;
+    else if(std::string_view(key) == "scale" && std::string_view(value) == "log")
+      presentation[zone].scale = ControlScale::Logarithmic;
+  }
 
   void add(const char* label, float* zone, float initial, float low, float high, float step)
   {
@@ -86,7 +103,9 @@ struct Effect::Backend final : UI
       return;
     if(discover)
     {
-      effect.m_controls.push_back({label, low, high, initial, step});
+      const auto metadata = presentation.find(zone);
+      const Presentation ui = metadata == presentation.end() ? Presentation{} : metadata->second;
+      effect.m_controls.push_back({label, low, high, initial, step, ui.unit, ui.scale});
       effect.m_values[index].store(initial, std::memory_order_relaxed);
     }
     zones[index] = zone;
@@ -141,6 +160,7 @@ std::shared_ptr<Effect> Effect::create(std::string_view key, int sampleRate, int
 
 void Effect::prepare(int sampleRate, int channels)
 {
+  m_output_peak.store(0.f, std::memory_order_relaxed);
   const int rate = std::clamp(sampleRate, 8000, 192000);
   const auto factory = factories[std::size_t(&m_model - models.data())];
   const auto pairCount = std::size_t(std::max(1, (channels + 1) / 2));
@@ -274,6 +294,7 @@ void Effect::process(float* audio, int frames, int channels, bool chainEnabled) 
   float* input[] = {left, right};
   float* output[] = {outLeft, outRight};
   const float goal = chainEnabled && enabled() ? wet() : 0.f;
+  float peak = 0.f;
 
   for(std::size_t lane = 0; lane < m_pairs.size() && lane * 2 < std::size_t(channels); ++lane)
   {
@@ -303,11 +324,19 @@ void Effect::process(float* audio, int frames, int channels, bool chainEnabled) 
         {
           frame[0] = l;
           frame[1] = r;
+          peak = std::max({peak, std::abs(l), std::abs(r)});
         }
         else
+        {
           frame[0] = 0.5f * (l + r);
+          peak = std::max(peak, std::abs(frame[0]));
+        }
       }
     }
+  }
+  float previous = m_output_peak.load(std::memory_order_relaxed);
+  while(peak > previous && !m_output_peak.compare_exchange_weak(previous, peak, std::memory_order_relaxed))
+  {
   }
 }
 

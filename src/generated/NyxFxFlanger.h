@@ -226,8 +226,10 @@ class NyxFxFlanger : public dsp {
 
 	virtual void buildUserInterface(UI* ui_interface) {
 		ui_interface->openVerticalBox("Flanger");
+		ui_interface->declare(&fHslider1, "unit", "ms");
 		ui_interface->addHorizontalSlider("depth_ms", &fHslider1, FAUSTFLOAT(2.0f), FAUSTFLOAT(0.1f), FAUSTFLOAT(5.0f), FAUSTFLOAT(0.1f));
 		ui_interface->addHorizontalSlider("feedback", &fHslider0, FAUSTFLOAT(0.2f), FAUSTFLOAT(0.0f), FAUSTFLOAT(0.9f), FAUSTFLOAT(0.001f));
+		ui_interface->declare(&fHslider2, "unit", "Hz");
 		ui_interface->addHorizontalSlider("rate_Hz", &fHslider2, FAUSTFLOAT(0.25f), FAUSTFLOAT(0.05f), FAUSTFLOAT(5.0f), FAUSTFLOAT(0.01f));
 		ui_interface->closeBox();
 	}
