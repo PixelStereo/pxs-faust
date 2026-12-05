@@ -18,10 +18,14 @@ struct Model
   Plot plot{Plot::None};
 };
 
+enum class ControlScale { Linear, Logarithmic };
+
 struct Control
 {
   std::string_view name;
   float minimum, maximum, initial, step;
+  std::string_view unit;
+  ControlScale scale{ControlScale::Linear};
 };
 
 extern const std::array<Model, 13> models;

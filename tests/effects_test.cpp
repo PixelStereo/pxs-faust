@@ -12,6 +12,13 @@ int main()
         auto effect = Effect::create(model.key, 48000);
         if(!effect || effect->controls().empty())
             return 1;
+        for(const auto& control : effect->controls())
+        {
+            if(control.name == "cutoff" && (control.unit != "Hz" || control.scale != ControlScale::Logarithmic))
+                return 12;
+            if(control.name == "rate_Hz" && (control.unit != "Hz" || control.scale != ControlScale::Linear))
+                return 13;
+        }
         chain.replace({effect});
         if(!chain.prepare(44100, 3))
             return 8;

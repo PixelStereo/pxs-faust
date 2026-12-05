@@ -166,6 +166,7 @@ class NyxFxDelay : public dsp {
 	virtual void buildUserInterface(UI* ui_interface) {
 		ui_interface->openVerticalBox("Delay");
 		ui_interface->addHorizontalSlider("feedback", &fHslider0, FAUSTFLOAT(0.35f), FAUSTFLOAT(0.0f), FAUSTFLOAT(0.9f), FAUSTFLOAT(0.001f));
+		ui_interface->declare(&fHslider1, "unit", "ms");
 		ui_interface->addHorizontalSlider("time_ms", &fHslider1, FAUSTFLOAT(2.5e+02f), FAUSTFLOAT(1.0f), FAUSTFLOAT(2e+03f), FAUSTFLOAT(1.0f));
 		ui_interface->closeBox();
 	}

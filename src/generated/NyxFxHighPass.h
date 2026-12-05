@@ -164,6 +164,8 @@ class NyxFxHighPass : public dsp {
 
 	virtual void buildUserInterface(UI* ui_interface) {
 		ui_interface->openVerticalBox("HighPass");
+		ui_interface->declare(&fHslider0, "scale", "log");
+		ui_interface->declare(&fHslider0, "unit", "Hz");
 		ui_interface->addHorizontalSlider("cutoff", &fHslider0, FAUSTFLOAT(2e+02f), FAUSTFLOAT(2e+01f), FAUSTFLOAT(2e+04f), FAUSTFLOAT(1.0f));
 		ui_interface->addHorizontalSlider("resonance", &fHslider1, FAUSTFLOAT(0.707f), FAUSTFLOAT(0.1f), FAUSTFLOAT(1e+01f), FAUSTFLOAT(0.001f));
 		ui_interface->closeBox();

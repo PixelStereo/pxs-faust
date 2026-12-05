@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(pxs-faust VERSION 0.1.0 LANGUAGES CXX)
+project(pxs-faust VERSION 0.2.0 LANGUAGES CXX)
 
 option(PXS_FAUST_BUILD_TESTS "Build DSP tests" ${PROJECT_IS_TOP_LEVEL})
 

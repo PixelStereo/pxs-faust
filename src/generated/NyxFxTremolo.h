@@ -191,6 +191,7 @@ class NyxFxTremolo : public dsp {
 	virtual void buildUserInterface(UI* ui_interface) {
 		ui_interface->openVerticalBox("Tremolo");
 		ui_interface->addHorizontalSlider("depth", &fHslider0, FAUSTFLOAT(0.7f), FAUSTFLOAT(0.0f), FAUSTFLOAT(1.0f), FAUSTFLOAT(0.001f));
+		ui_interface->declare(&fHslider1, "unit", "Hz");
 		ui_interface->addHorizontalSlider("rate_Hz", &fHslider1, FAUSTFLOAT(4.0f), FAUSTFLOAT(0.05f), FAUSTFLOAT(3e+01f), FAUSTFLOAT(0.01f));
 		ui_interface->closeBox();
 	}
