@@ -141,6 +141,7 @@ std::shared_ptr<Effect> Effect::create(std::string_view key, int sampleRate, int
 
 void Effect::prepare(int sampleRate, int channels)
 {
+  m_output_peak.store(0.f, std::memory_order_relaxed);
   const int rate = std::clamp(sampleRate, 8000, 192000);
   const auto factory = factories[std::size_t(&m_model - models.data())];
   const auto pairCount = std::size_t(std::max(1, (channels + 1) / 2));
@@ -274,6 +275,7 @@ void Effect::process(float* audio, int frames, int channels, bool chainEnabled) 
   float* input[] = {left, right};
   float* output[] = {outLeft, outRight};
   const float goal = chainEnabled && enabled() ? wet() : 0.f;
+  float peak = 0.f;
 
   for(std::size_t lane = 0; lane < m_pairs.size() && lane * 2 < std::size_t(channels); ++lane)
   {
@@ -303,11 +305,19 @@ void Effect::process(float* audio, int frames, int channels, bool chainEnabled) 
         {
           frame[0] = l;
           frame[1] = r;
+          peak = std::max({peak, std::abs(l), std::abs(r)});
         }
         else
+        {
           frame[0] = 0.5f * (l + r);
+          peak = std::max(peak, std::abs(frame[0]));
+        }
       }
     }
+  }
+  float previous = m_output_peak.load(std::memory_order_relaxed);
+  while(peak > previous && !m_output_peak.compare_exchange_weak(previous, peak, std::memory_order_relaxed))
+  {
   }
 }
 

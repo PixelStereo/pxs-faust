@@ -44,6 +44,8 @@ public:
   void setWet(float wet);
   bool enabled() const { return m_enabled.load(std::memory_order_relaxed); }
   void setEnabled(bool enabled) { m_enabled.store(enabled, std::memory_order_relaxed); }
+  // Peak after the wet/dry mix, including the dry signal while bypassed.
+  float takeOutputPeak() { return m_output_peak.exchange(0.f, std::memory_order_relaxed); }
 
 private:
   friend class Chain;
@@ -57,6 +59,7 @@ private:
   std::vector<Control> m_controls;
   std::array<std::atomic<float>, 128> m_values{};
   std::atomic<float> m_wet;
+  std::atomic<float> m_output_peak{};
   std::atomic<bool> m_enabled{true};
   float m_smooth{};
 };
