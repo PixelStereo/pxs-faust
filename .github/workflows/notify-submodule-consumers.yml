@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        repository: [Krumb]
+        repository: [Krumb, NyxMap]
     steps:
       - name: Create a dispatch token
         id: app
