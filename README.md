@@ -1,6 +1,6 @@
 # pxs-faust
 
-The 13 built-in Faust effects from NyxMap in a Qt-free C++20 library. The library provides an effects chain with independent stereo pairs and mono folding for an odd output, control metadata and frequency responses for the resonant filters and the three-band EQ. Applications own the audio device, the interface and project storage.
+The 13 built-in Faust effects from [NyxMap](https://github.com/PixelStereo/NyxMap) in a Qt-free C++20 library, also used by [Krumb](https://github.com/PixelStereo/Krumb): low-pass, high-pass and band-pass filters, 3-band EQ, delay, reverb, distortion, compressor, noise gate, chorus, flanger, tremolo and stereo width. The library provides an effects chain with independent stereo pairs and mono folding for an odd output, control metadata and frequency responses for the resonant filters and the three-band EQ. Applications own the audio device, the interface and project storage.
 
 Add this repository at a commit of `main` whose CI passed, then link `pxs::faust` and include `<pxs/faust/Effects.h>`. Built-in effects use checked-in generated code. They run without a Faust installation. Prepare the chain with the output channel count off the audio callback, publish changes from the UI thread, and process from one audio reader.
 
