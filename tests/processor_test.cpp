@@ -12,7 +12,7 @@ static int compile()
   std::string error;
   auto program = compileProgram("g = hslider(\"gain\", .5, 0, 1, .01); process = _*g, _*g;", ".", 48000,
                                 {{"faust"}, ""}, &error);
-  if(!program && (error == "libfaust not found" || error.rfind("Missing libfaust API", 0) == 0))
+  if(!program && error == "libfaust not found")
     return 77;
   if(!program)
   {
