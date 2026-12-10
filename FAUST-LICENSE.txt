@@ -1,6 +1,9 @@
 Faust 2.79.3 — GRAME
 https://github.com/grame-cncm/faust
 
+The C interface of the interpreter (src/faust/dsp/interpreter-dsp-c.h, libfaust-signal-c.h, libfaust-box-c.h and
+src/faust/gui/CInterface.h, CGlue.h), unmodified, carries the same notice and exception as below, under each file's own copyright.
+
 Architecture interface notice and exception:
 /************************** BEGIN dsp.h ********************************
  FAUST Architecture File
